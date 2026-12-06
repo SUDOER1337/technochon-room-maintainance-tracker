@@ -1,2 +1,8 @@
 node_modules/
 dist/
+
+# Native signing material must never be committed
+*.jks
+*.keystore
+*.p12
+*.mobileprovision

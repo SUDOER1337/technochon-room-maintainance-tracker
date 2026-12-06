@@ -6,6 +6,10 @@
                 --muted: #68809c;
                 --bg: #f5f8fc;
             }
+            html {
+                -webkit-text-size-adjust: 100%;
+                text-size-adjust: 100%;
+            }
             * {
                 box-sizing: border-box;
             }
@@ -23,6 +27,13 @@
             }
             button {
                 cursor: pointer;
+                -webkit-tap-highlight-color: transparent;
+            }
+            button,
+            input,
+            select,
+            textarea {
+                touch-action: manipulation;
             }
             button:disabled {
                 opacity: 0.55;
@@ -36,7 +47,8 @@
                 width: 100%;
                 max-width: 1440px;
                 margin: auto;
-                min-height: calc(100 * min(var(--vh, 1vh), 1vh));
+                min-height: 100vh;
+                min-height: 100dvh;
                 display: grid;
                 grid-template-columns: 250px minmax(0, 1fr);
             }
@@ -44,6 +56,9 @@
                 background: #102c55;
                 color: white;
                 padding: 28px 18px;
+                padding: calc(28px + env(safe-area-inset-top))
+                    calc(18px + env(safe-area-inset-right)) 28px
+                    calc(18px + env(safe-area-inset-left));
                 display: flex;
                 flex-direction: column;
                 gap: 32px;
@@ -118,6 +133,9 @@
                 background: white;
                 border-bottom: 1px solid var(--line);
                 padding: 18px 32px;
+                padding: calc(18px + env(safe-area-inset-top))
+                    calc(32px + env(safe-area-inset-right)) 18px
+                    calc(32px + env(safe-area-inset-left));
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
@@ -143,6 +161,8 @@
             }
             .main {
                 padding: 28px 32px 70px;
+                padding: 28px calc(32px + env(safe-area-inset-right)) 70px
+                    calc(32px + env(safe-area-inset-left));
             }
             .view {
                 display: none;
@@ -451,6 +471,9 @@
                 text-align: center;
                 color: var(--muted);
                 padding: 20px;
+                padding: 20px calc(20px + env(safe-area-inset-right))
+                    calc(20px + env(safe-area-inset-bottom))
+                    calc(20px + env(safe-area-inset-left));
                 font-size: 11px;
             }
             .mobile-nav {
@@ -513,6 +536,9 @@
                 }
                 .topbar {
                     padding: 17px 18px;
+                    padding: calc(17px + env(safe-area-inset-top))
+                        calc(18px + env(safe-area-inset-right)) 17px
+                        calc(18px + env(safe-area-inset-left));
                 }
                 .topbar h1 {
                     font-size: 18px;
@@ -522,6 +548,15 @@
                 }
                 .main {
                     padding: 20px 15px 90px;
+                    padding: 20px calc(15px + env(safe-area-inset-right))
+                        calc(90px + env(safe-area-inset-bottom))
+                        calc(15px + env(safe-area-inset-left));
+                }
+                input,
+                select,
+                textarea {
+                    font-size: 16px;
+                    scroll-margin-block: 120px;
                 }
                 .section-head h2 {
                     font-size: 19px;
@@ -552,6 +587,9 @@
                     z-index: 20;
                     justify-content: space-around;
                     padding: 7px 3px max(7px, env(safe-area-inset-bottom));
+                    padding: 7px max(3px, env(safe-area-inset-right))
+                        max(7px, env(safe-area-inset-bottom))
+                        max(3px, env(safe-area-inset-left));
                 }
                 .mobile-nav button {
                     border: 0;
@@ -561,8 +599,10 @@
                     display: flex;
                     flex-direction: column;
                     align-items: center;
+                    justify-content: center;
                     gap: 2px;
                     min-width: 49px;
+                    min-height: 44px;
                 }
                 .mobile-nav button.active {
                     color: var(--blue);

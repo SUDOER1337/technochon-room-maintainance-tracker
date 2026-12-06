@@ -39,3 +39,4 @@ window.dataSdk = {
 };
 
 import("./app.js");
+import("./native.js");

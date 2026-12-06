@@ -119,7 +119,11 @@
                     report: ["รายงานประจำเดือน", "เปรียบเทียบคุณภาพห้องเรียน"],
                     settings: ["จัดการอาคารและห้อง", "เพิ่มสถานที่โดยไม่ต้องแก้ไขระบบ"],
                 };
-                function switchView(v) {
+                const validViews = new Set(Object.keys(titles));
+                let currentView = "dashboard";
+                function switchView(v, { updateHistory = true } = {}) {
+                    if (!validViews.has(v)) v = "dashboard";
+                    const sameView = currentView === v;
                     document
                         .querySelectorAll(".view")
                         .forEach((el) =>
@@ -138,6 +142,16 @@
                         );
                     $("page-title").textContent = titles[v][0];
                     $("page-subtitle").textContent = titles[v][1];
+                    currentView = v;
+                    // Hash entries let the browser and Android back button
+                    // return to the previous view without a router dependency.
+                    if (
+                        updateHistory &&
+                        !sameView &&
+                        window.location.hash !== "#" + v
+                    ) {
+                        window.history.pushState({ view: v }, "", "#" + v);
+                    }
                     if (v === "report") renderReport();
                     window.scrollTo(0, 0);
                 }
@@ -853,7 +867,27 @@
                     }
                 }
                 $("retry-load").addEventListener("click", initialize);
-                
+
+                const requestedView = window.location.hash.slice(1);
+                const initialView = validViews.has(requestedView)
+                    ? requestedView
+                    : "dashboard";
+                window.history.replaceState(
+                    { view: initialView },
+                    "",
+                    initialView === "dashboard"
+                        ? window.location.pathname + window.location.search
+                        : "#" + initialView,
+                );
+                switchView(initialView, { updateHistory: false });
+                window.addEventListener("popstate", (event) => {
+                    const view =
+                        event.state?.view || window.location.hash.slice(1);
+                    switchView(validViews.has(view) ? view : "dashboard", {
+                        updateHistory: false,
+                    });
+                });
+
                 initialize();
             })();
         

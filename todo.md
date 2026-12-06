@@ -14,7 +14,7 @@ Items that need a product decision, supplied asset, or explicit device-level ver
 - [ ] Confirm browser/device-local storage is acceptable for inspection and issue records. It does not sync between users or devices and browser storage can be cleared by the user or operating system.
 - [ ] Decide whether existing Canva Sheet records need to be exported/imported. No migration path or export/import UI has been added.
 - [ ] Choose a backup/export format and retention approach if records must survive device loss or app reinstall.
-- [ ] When starting Capacitor packaging, confirm iOS/Android targets, app name, bundle identifier, and required permissions. No native project or app icons/splash assets exist yet.
+- [ ] Replace the default Capacitor app icons and splash screens before release. Android/iOS projects, app name, bundle identifier, keyboard handling, and camera/photo permission text are already configured.
 - [ ] Verify data persistence and printing on actual target browsers/devices, including the intended Capacitor WebView. The local-storage adapter and print behavior have only been build-checked.
 
 ## Project finishing
