@@ -2,6 +2,14 @@
 
 Items that need a product decision, supplied asset, or explicit device-level verification after the source restructure.
 
+## To be implemented:
+
+- Settings Pages with light/dark/system switches
+  - as a separate pages accessible thru a icon button
+  - debugs tools (to be defined)
+- Notifcations
+  - (to be defined)
+
 ## Restore missing UI assets
 
 - [ ] Choose and bundle a local icon set (or provide approved SVGs) for the existing `data-lucide` icons. The markup remains, but the CDN icon runtime was removed, so these icons currently render blank.

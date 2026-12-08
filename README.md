@@ -1,5 +1,9 @@
 # CTC Clean Tracker
 
+## Tech Stacks
+
+(info about tech stack here)
+
 ## Development
 
 - `npm run dev` starts the Vite development server.
@@ -18,10 +22,23 @@ run `npm.cmd install -D vite`
 
 Zed task definitions are available in `.zed/tasks.json`:
 
+Vite:
+
 - **Vite: dev** - runs `npm run dev`
 - **Vite: dev (npm.cmd)** - runs `npm.cmd run dev` (Windows-friendly variant)
 - **Vite: build** - runs `npm run build`
 - **Vite: preview** - runs `npm run preview`
+
+Capacitor:
+
+- **Capacitor: sync** - runs `npm run cap:sync` (build and sync both platforms)
+- **Capacitor: sync Android** - runs `npx cap sync android`
+- **Capacitor: sync iOS** - runs `npx cap sync ios`
+- **Capacitor: open Android Studio** - runs `npm run cap:android`
+- **Capacitor: open Xcode** - runs `npm run cap:ios`
+- **Capacitor: run Android** - runs `npm run cap:run:android`
+- **Capacitor: run iOS** - runs `npm run cap:run:ios`
+- **Capacitor: doctor** - runs `npm run cap:doctor`
 
 The app uses local browser storage and does not require a network connection for saved records. For a Capacitor wrapper, use `dist/` as the web asset directory and bundle all app assets with the native project.
 
